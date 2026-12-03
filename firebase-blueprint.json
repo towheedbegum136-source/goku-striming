@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "Anime": {
+      "title": "Anime",
+      "description": "An anime series or movie in the Goku Streaming catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title of the anime.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Synopsis or description of the anime.",
+          "minLength": 0,
+          "maxLength": 5000
+        },
+        "thumbnail_url": {
+          "type": "string",
+          "description": "Poster image URL (optional).",
+          "maxLength": 2000
+        },
+        "banner_url": {
+          "type": "string",
+          "description": "Wide banner image URL (optional).",
+          "maxLength": 2000
+        },
+        "genres": {
+          "type": "array",
+          "description": "List of genre tags (up to 20)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ongoing", "completed", "upcoming"],
+          "description": "Release status of the anime."
+        },
+        "release_year": {
+          "type": "integer",
+          "description": "Optional release year."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the anime is publicly visible."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the anime is featured on the home banner."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "genres",
+        "status",
+        "published",
+        "featured",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "Public episode metadata belonging to an anime (excludes private video_url).",
+      "type": "object",
+      "properties": {
+        "anime_id": {
+          "type": "string",
+          "description": "Parent anime document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "episode_number": {
+          "type": "integer",
+          "description": "Episode number (1 or higher)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Episode title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "audio_language": {
+          "type": "string",
+          "enum": ["japanese", "english", "hindi", "telugu"],
+          "description": "Audio language of the episode."
+        },
+        "version": {
+          "type": "string",
+          "enum": ["sub", "dub"],
+          "description": "Subtitled or dubbed version."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the episode is published."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "anime_id",
+        "episode_number",
+        "title",
+        "audio_language",
+        "version",
+        "published",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "EpisodeSource": {
+      "title": "EpisodeSource",
+      "description": "Protected playback video URL for an episode, readable only by signed-in users.",
+      "type": "object",
+      "properties": {
+        "episode_id": {
+          "type": "string",
+          "description": "Parent episode document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "anime_id": {
+          "type": "string",
+          "description": "Parent anime document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "video_url": {
+          "type": "string",
+          "description": "Supported video URL.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "episode_id",
+        "anime_id",
+        "video_url",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public site branding and footer text.",
+      "type": "object",
+      "properties": {
+        "site_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "footer_note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["site_name", "tagline", "footer_note", "updated_at"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit administrator role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "created_at"]
+    },
+    "WatchHistory": {
+      "title": "WatchHistory",
+      "description": "Per-user recently played movie/episode progress for Continue Watching on the homepage.",
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "anime_id": {
+          "type": "string",
+          "description": "Anime/movie document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "episode_id": {
+          "type": "string",
+          "description": "Most recently watched episode document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "anime_title": {
+          "type": "string",
+          "description": "Anime/movie title snapshot.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "episode_title": {
+          "type": "string",
+          "description": "Episode title snapshot.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "episode_number": {
+          "type": "integer",
+          "description": "Episode number."
+        },
+        "thumbnail_url": {
+          "type": "string",
+          "description": "Poster thumbnail URL (optional).",
+          "maxLength": 2000
+        },
+        "progress_seconds": {
+          "type": "number",
+          "description": "Last saved playback position in seconds."
+        },
+        "duration_seconds": {
+          "type": "number",
+          "description": "Total video duration in seconds (0 if unknown)."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "user_id",
+        "anime_id",
+        "episode_id",
+        "anime_title",
+        "episode_title",
+        "episode_number",
+        "progress_seconds",
+        "duration_seconds",
+        "created_at",
+        "updated_at"
+      ]
+    }
+  },
+  "firestore": {
+    "/anime/{animeId}": {
+      "schema": { "$ref": "#/entities/Anime" },
+      "description": "Anime catalog entries; published entries are public, drafts and writes are admin-only."
+    },
+    "/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "Public episode metadata; published entries are public, drafts and writes are admin-only."
+    },
+    "/episode_sources/{episodeId}": {
+      "schema": { "$ref": "#/entities/EpisodeSource" },
+      "description": "Authenticated-only episode video URLs; readable only by signed-in users for published episodes or admins."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site settings document (id '1'); writes are admin-only."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents readable only by the user or admins; writes blocked from client SDKs."
+    },
+    "/watch_history/{entryId}": {
+      "schema": { "$ref": "#/entities/WatchHistory" },
+      "description": "Private per-user watch history entries keyed by {uid}_{animeId}, readable and writable only by the owning user."
+    }
+  }
+}

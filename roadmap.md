@@ -1,0 +1,22 @@
+# Goku Streaming roadmap
+- [x] Verify automatic invitation without native event, footer native/manual paths, installed suppression and phone layout in one PWA update; 20 tests and browser checks passed
+- [x] Add permanent footer install action; verify shared native event after dismissal, manual instructions, installed suppression, manifest/icons, desktop/mobile layout and stable hero; admin code unchanged
+- [x] Add branded manifest/icons, preview-safe non-caching service worker configuration, and native install popup; simulated acceptance/dismissal, standalone suppression, icons, and phone/desktop verified
+- [ ] Verify real Android native installation and generated service worker on updated published site — blocked: publication and supported Android device required
+- [x] Inspect both projects and select safe improvements from uploaded source ZIP, including the second upload
+- [ ] Merge genre navigation, featured shelf, filter reset and video recovery while preserving admin and exact hero video
+- [ ] Add automatic artwork where available and manual URL/upload fallback — blocked: inspect second project source first; TMDB connection previously declined
+- [ ] Verify admin, hero, navigation, filters, and layouts on phone and desktop
+- [ ] Connect official artwork provider — blocked: TMDB connection declined; awaiting user's preferred alternative
+- [ ] Automatically match and save artwork/type for new entries only — blocked: artwork provider connection required
+- [ ] Test exact matching, safe fallbacks, preservation, and admin flow — blocked: provider connection and implementation required
+- [x] Repair anime posters and wallpapers with non-logo fallback; verify phone and desktop
+- [x] Replace hero footage with exact uploaded Goku video; verify playback and preserve existing design
+- [x] Branding, theme, hero banner (Goku/Luffy/Naruto)
+- [x] Home page
+- [x] Uploaded Your Name video on the home page; retain the existing hero banner
+- [x] Auth: email signup/login, Google, logout, reset, protected account
+- [x] Database + admin-only policies (mohdahadkhan76@gmail.com)
+- [x] Admin dashboard: anime + episodes CRUD, publish, confirm delete
+- [x] Browse / search / filters, details, player with prev/next
+- [x] EN / HI / TE interface languages
